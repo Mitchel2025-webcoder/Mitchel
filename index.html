@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FolioCraft — Portfolio Builder</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP NAVIGATION BAR
+  ═══════════════════════════════════════════ -->
+  <nav class="topbar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="logo-name">Folio<span>Craft</span></div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="badge-step" id="progress-badge">Step 1 of 4</span>
+      <button class="btn btn-ghost" onclick="resetAll()">Reset</button>
+      <button class="btn btn-accent" onclick="exportPortfolio()">⬇ Export HTML</button>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════
+       MAIN APP BODY
+  ═══════════════════════════════════════════ -->
+  <div class="app-body">
+
+
+    <!-- ─── LEFT: EDITOR PANEL ─── -->
+    <aside class="editor">
+
+      <!-- Tab Row -->
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('info', this)">👤 Info</button>
+        <button class="tab-btn" onclick="switchTab('skills', this)">⚡ Skills</button>
+        <button class="tab-btn" onclick="switchTab('projects', this)">🗂 Projects</button>
+        <button class="tab-btn" onclick="switchTab('theme', this)">🎨 Theme</button>
+      </div>
+
+      <div class="editor-body">
+
+
+        <!-- ══ INFO TAB ══ -->
+        <div class="section active" id="tab-info">
+
+          <!-- Photo Upload -->
+          <div class="photo-upload">
+            <div class="photo-preview" id="photo-preview-wrap"
+              onclick="document.getElementById('photo-input').click()">
+              <img id="photo-img" src="" alt=""/>
+              <svg id="photo-placeholder" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="photo-info">
+              <p>Profile Photo</p>
+              <span>JPG, PNG up to 5MB</span><br/>
+              <button class="btn-upload"
+                onclick="document.getElementById('photo-input').click()">Upload Photo</button>
+            </div>
+            <input type="file" id="photo-input" accept="image/*"
+              style="display:none" onchange="handlePhoto(event)"/>
+          </div>
+
+          <!-- Basic Info Fields -->
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="f-name" placeholder="e.g. Amara Osei" oninput="updatePreview()"/>
+          </div>
+
+          <div class="field">
+            <label>Job Title / Role</label>
+            <input type="text" id="f-title" placeholder="e.g. UI Designer & Creative Coder" oninput="updatePreview()"/>
+          </div>
+
+          <div class="field">
+            <label>Bio</label>
+            <textarea id="f-bio" rows="4"
+              placeholder="Write a short intro about yourself..." oninput="updatePreview()"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Location</label>
+              <input type="text" id="f-location" placeholder="Lagos, Nigeria" oninput="updatePreview()"/>
+            </div>
+            <div class="field">
+              <label>Available For</label>
+              <input type="text" id="f-available" placeholder="Freelance / Full-time" oninput="updatePreview()"/>
+            </div>
+          </div>
+
+          <!-- Contact Links -->
+          <div class="field">
+            <label>Contact Links</label>
+
+            <div class="social-field">
+              <div class="social-icon">✉️</div>
+              <input type="text" id="f-email" placeholder="your@email.com" oninput="updatePreview()"/>
+            </div>
+
+            <div class="social-field">
+              <div class="social-icon">💼</div>
+              <input type="text" id="f-linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()"/>
+            </div>
+
+            <div class="social-field">
+              <div class="social-icon">🐙</div>
+              <input type="text" id="f-github" placeholder="github.com/yourname" oninput="updatePreview()"/>
+            </div>
+
+            <div class="social-field">
+              <div class="social-icon">🌐</div>
+              <input type="text" id="f-website" placeholder="yourwebsite.com" oninput="updatePreview()"/>
+            </div>
+          </div>
+
+        </div><!-- /tab-info -->
+
+
+        <!-- ══ SKILLS TAB ══ -->
+        <div class="section" id="tab-skills">
+          <div id="skills-list"></div>
+          <button class="add-btn" onclick="addSkill()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Skill
+          </button>
+        </div><!-- /tab-skills -->
+
+
+        <!-- ══ PROJECTS TAB ══ -->
+        <div class="section" id="tab-projects">
+          <div id="projects-list"></div>
+          <button class="add-btn" onclick="addProject()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Project
+          </button>
+        </div><!-- /tab-projects -->
+
+
+        <!-- ══ THEME TAB ══ -->
+        <div class="section" id="tab-theme">
+
+          <div class="theme-section-label">Hero Gradient</div>
+          <div class="theme-colors" id="gradient-swatches"></div>
+
+          <div class="theme-section-label" style="margin-top: 20px">Accent Color</div>
+          <div class="theme-colors" id="accent-swatches"></div>
+
+          <div class="theme-section-label" style="margin-top: 20px">Custom Colors</div>
+
+          <div class="color-row">
+            <label>Hero Start</label>
+            <input type="color" id="c-hero-from" value="#1C1C2E" oninput="applyCustomColor()"/>
+          </div>
+          <div class="color-row">
+            <label>Hero End</label>
+            <input type="color" id="c-hero-to" value="#2D2DE8" oninput="applyCustomColor()"/>
+          </div>
+          <div class="color-row">
+            <label>Accent Color</label>
+            <input type="color" id="c-accent" value="#FF6B35" oninput="applyCustomColor()"/>
+          </div>
+          <div class="color-row">
+            <label>Background</label>
+            <input type="color" id="c-bg" value="#FFFFFF" oninput="applyCustomColor()"/>
+          </div>
+
+          <div class="theme-section-label" style="margin-top: 20px">Font Style</div>
+          <div id="font-options"></div>
+
+        </div><!-- /tab-theme -->
+
+      </div><!-- /editor-body -->
+    </aside><!-- /editor -->
+
+
+    <!-- ─── RIGHT: PREVIEW PANEL ─── -->
+    <main class="preview">
+
+      <!-- Fake browser bar -->
+      <div class="preview-bar">
+        <div class="browser-dots">
+          <div class="bdot bdot-r"></div>
+          <div class="bdot bdot-y"></div>
+          <div class="bdot bdot-g"></div>
+        </div>
+        <div class="browser-url" id="browser-url">yourname.portfolio.dev</div>
+        <div class="live-pill">LIVE</div>
+      </div>
+
+      <!-- Portfolio Canvas -->
+      <div class="preview-scroll">
+        <div class="portfolio" id="portfolio">
+
+          <!-- Hero Section -->
+          <div class="p-hero">
+            <div class="p-hero-dots"></div>
+            <div class="p-avatar" id="p-avatar">
+              <span id="p-avatar-text">👤</span>
+              <img id="p-avatar-img" src="" alt=""/>
+            </div>
+            <div class="p-name" id="p-name">Your Name</div>
+            <div class="p-title" id="p-title">Your Title</div>
+            <div class="p-contacts" id="p-contacts"></div>
+          </div>
+
+          <!-- Portfolio Body -->
+          <div class="p-body">
+
+            <!-- About -->
+            <div class="p-section" id="ps-bio">
+              <div class="p-section-label">About Me</div>
+              <div class="p-bio" id="p-bio">Your bio will appear here as you type above...</div>
+            </div>
+
+            <!-- Skills -->
+            <div class="p-section" id="ps-skills">
+              <div class="p-section-label">Skills</div>
+              <div class="p-skills" id="p-skills">
+                <div class="empty-state" style="width:100%">Add skills in the Skills tab →</div>
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="p-section" id="ps-projects">
+              <div class="p-section-label">Projects</div>
+              <div class="p-projects" id="p-projects">
+                <div class="empty-state">Add projects in the Projects tab →</div>
+              </div>
+            </div>
+
+          </div><!-- /p-body -->
+
+          <!-- Footer -->
+          <div class="p-footer">
+            Built with <span>FolioCraft</span> · <span id="p-footer-name">Your Name</span>
+          </div>
+
+        </div><!-- /portfolio -->
+      </div><!-- /preview-scroll -->
+
+    </main><!-- /preview -->
+
+
+  </div><!-- /app-body -->
+
+
+  <!-- JavaScript — loaded last so the DOM is ready -->
+  <script src="app.js"></script>
+
+</body>
+</html>
